@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mohammed Albarazi, AI Solutions Developer in Jeddah. Applied AI, automation, machine learning, and full-stack projects.">
+  <meta name="theme-color" content="#f7f8f5">
+  <title>Mohammed Albarazi | AI Solutions Developer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f8f5;
+      --panel: #fff;
+      --ink: #14241f;
+      --muted: #485b52;
+      --line: #d4dfd7;
+      --teal: #155746;
+      --deep: #0e352b;
+      --mint: #e8f2e9;
+      --accent: #bde3c4;
+      --max: 73rem;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6; }
+    body:has(dialog[open]) { overflow: hidden; }
+    h1, h2, h3, h4, p { margin: 0; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.06; letter-spacing: -.05em; }
+    h3, h4 { line-height: 1.25; }
+    a { color: var(--teal); text-underline-offset: .22em; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #188369; outline-offset: 4px; }
+    section[id] { scroll-margin-top: 1.25rem; }
+    .wrap { width: min(var(--max), calc(100% - 5rem)); margin-inline: auto; }
+    .skip { position: absolute; left: 1rem; top: 1rem; padding: .6rem 1rem; background: white; z-index: 3; transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    .topbar { border-bottom: 1px solid var(--line); }
+    .topbar-inner { min-height: 4.4rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .brand { display: inline-flex; align-items: center; text-decoration: none; gap: .65rem; color: var(--ink); font-weight: 700; }
+    .mark { background: var(--deep); color: #fff; display: grid; place-items: center; width: 2.15rem; aspect-ratio: 1; border-radius: .45rem; font-size: .8rem; letter-spacing: -.04em; }
+    .navigation { display: flex; gap: clamp(.8rem, 3vw, 2rem); flex-wrap: wrap; }
+    .navigation a { color: var(--muted); font-size: .9rem; font-weight: 650; text-decoration: none; }
+    .navigation a:hover, .navigation a:focus-visible { color: var(--deep); text-decoration: underline; }
+    .hero { display: grid; grid-template-columns: 1.6fr minmax(15rem, 1fr); align-items: stretch; padding-block: clamp(3.3rem, 7vw, 6.5rem) clamp(3rem, 6vw, 5rem); gap: clamp(1.7rem, 5vw, 5.5rem); }
+    .role { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .875rem; color: var(--teal); margin-bottom: 1rem; }
+    h1 { font-size: clamp(3.1rem, 7.7vw, 7rem); }
+    .hero-description { font-size: clamp(1rem, 1.6vw, 1.19rem); max-width: 36rem; margin-block: 1.35rem 1.65rem; color: var(--muted); }
+    .contact, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+    .contact a, .button, .filter {
+      min-height: 2.7rem; display: inline-flex; justify-content: center; align-items: center;
+      border: 1px solid var(--line); border-radius: .45rem; background: var(--panel); color: var(--ink);
+      padding: .4rem .77rem; text-decoration: none; font-size: .88rem; font-weight: 650;
+    }
+    .contact a { overflow-wrap: anywhere; max-width: 100%; }
+    .contact a:hover, .button:hover, .filter:hover { border-color: var(--teal); background: var(--mint); }
+    .button.primary, .filter[aria-pressed="true"] { color: white; background: var(--deep); border-color: var(--deep); }
+    .button.primary:hover { background: var(--teal); }
+    .profile-panel { position: relative; overflow: hidden; color: #f0f8f1; background: var(--deep); border-radius: .9rem; padding: clamp(1.4rem, 3.25vw, 2.6rem); min-height: 18rem; display: flex; flex-direction: column; justify-content: end; }
+    .profile-panel::before { content: ""; position: absolute; inset: 0;
+      background: linear-gradient(20deg, var(--deep) 30%, transparent 100%),
+      repeating-linear-gradient(0deg, transparent 0 31px, #80bb9b32 31px 32px),
+      repeating-linear-gradient(90deg, transparent 0 31px, #80bb9b32 31px 32px); pointer-events: none; }
+    .profile-panel > * { position: relative; }
+    .profile-panel p { color: #c7dfd0; }
+    .profile-panel .location { font-size: .95rem; margin-bottom: .65rem; color: var(--accent); font-weight: 650; }
+    .profile-panel h2 { line-height: 1.18; font-size: clamp(1.85rem, 3.1vw, 2.65rem); margin-bottom: .6rem; }
+    .profile-panel a { display: inline-block; align-self: start; color: #f0f8f1; font-size: .9rem; margin-top: 1.2rem; }
+    .section { padding-block: clamp(2.4rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; gap: 1.2rem; align-items: end; margin-bottom: 1.6rem; }
+    .section-head h2 { font-size: clamp(2.45rem, 4.6vw, 4rem); }
+    .filters { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .filter { border-radius: 2rem; min-height: 2.45rem; }
+    .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+    .card { padding: 1.2rem; display: flex; flex-direction: column; align-items: start; gap: .8rem; background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; }
+    .card[data-featured] { background: #edf5ed; border-color: #bfd6c3; }
+    .card-top { display: flex; width: 100%; flex-wrap: wrap; gap: .35rem .75rem; justify-content: space-between; align-items: center; color: var(--muted); font-size: .86rem; }
+    .card h3 { font-size: 1.35rem; letter-spacing: -.025em; }
+    .card p { color: var(--muted); font-size: .98rem; }
+    .card .detail { color: var(--ink); font-weight: 650; font-size: .93rem; }
+    .status { display: inline-block; padding: .1rem .52rem; border-radius: .3rem; color: var(--deep); background: #d9ebdb; font-size: .83rem; font-weight: 700; }
+    .tags { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; margin: 0; padding: 0; }
+    .tags li { padding: .16rem .5rem; background: #f5f7f4; border: 1px solid var(--line); border-radius: .3rem; color: var(--muted); font-size: .83rem; }
+    .card .actions { margin-top: auto; padding-top: .2rem; }
+    .timeline { list-style: none; margin: .5rem 0 0; padding: 0; }
+    .role-entry { display: grid; grid-template-columns: minmax(8rem, .6fr) minmax(0, 2.5fr); gap: 1.4rem; position: relative; margin-left: .34rem; padding: 0 0 1.7rem 1.4rem; border-left: 1px solid #aac7b6; }
+    .role-entry:last-child { padding-bottom: .2rem; }
+    .role-entry::before { content: ""; position: absolute; left: -.34rem; top: .42rem; width: .62rem; height: .62rem; border-radius: 50%; background: var(--teal); }
+    .role-entry .dates { color: var(--teal); font-size: .94rem; font-weight: 650; }
+    .role-entry h3 { font-size: 1.2rem; margin-bottom: .25rem; }
+    .role-entry ul { color: var(--muted); padding-left: 1.15rem; margin: 0; }
+    .role-entry li + li { margin-top: .2rem; }
+    .related { margin-top: .55rem; display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .9rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+    .about-panel { border: 1px solid var(--line); background: var(--panel); border-radius: .65rem; padding: 1.15rem; }
+    .about-panel h3 { font-size: 1.1rem; margin-bottom: .45rem; }
+    .about-panel p, .about-panel li { color: var(--muted); }
+    .interest-list { list-style: none; padding: 0; margin: 0; }
+    .interest-list li + li { border-top: 1px solid var(--line); margin-top: .7rem; padding-top: .7rem; }
+    .tools { margin: .7rem 0 0; display: grid; gap: .45rem; }
+    .tools div { display: grid; grid-template-columns: 6.3rem 1fr; gap: .5rem; }
+    .tools dt { font-weight: 650; }
+    .tools dd { margin: 0; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding-block: 1.2rem; color: var(--muted); font-size: .9rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: .6rem 1rem; flex-wrap: wrap; }
+    dialog { width: min(45rem, calc(100% - 1.5rem)); max-height: calc(100% - 1.5rem); overflow: auto; padding: 0; border-radius: .85rem; border: 1px solid var(--line); color: var(--ink); background: var(--panel); box-shadow: 0 1.4rem 6rem #0a21174a; }
+    dialog::backdrop { background: #0a2117aa; }
+    .dialog-head { padding: 1.15rem 1.3rem; display: flex; justify-content: space-between; align-items: start; gap: .7rem; background: var(--mint); border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { font-size: clamp(1.8rem, 4vw, 2.65rem); }
+    .dialog-head .role { margin-bottom: .35rem; }
+    .dialog-content { padding: 1.15rem 1.3rem 1.45rem; }
+    .demo-note { color: var(--muted); margin-bottom: 1rem; }
+    .demo-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; }
+    .field { display: flex; flex: 1 1 10rem; flex-direction: column; gap: .2rem; font-weight: 650; font-size: .9rem; min-width: 0; }
+    input, select { min-height: 2.65rem; width: 100%; padding: .45rem .55rem; border: 1px solid #a7bdaf; border-radius: .35rem; background: var(--panel); color: var(--ink); }
+    select { appearance: none; padding-right: 1.6rem; background: linear-gradient(45deg, transparent 45%, var(--teal) 47% 57%, transparent 59%) right .76rem center / .4rem .4rem no-repeat, linear-gradient(-45deg, transparent 45%, var(--teal) 47% 57%, transparent 59%) right .52rem center / .4rem .4rem no-repeat; }
+    .demo-controls .button { flex: 0 0 auto; }
+    .demo-output { margin-top: 1rem; padding: .85rem; background: var(--paper); border: 1px solid var(--line); border-radius: .45rem; overflow-wrap: anywhere; }
+    .demo-output h3 { margin-bottom: .35rem; font-size: 1.08rem; }
+    .demo-output p + p, .demo-output ul { margin-top: .5rem; }
+    .demo-output .result-source { font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .45rem; }
+    .table-scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; text-align: left; font-size: .91rem; }
+    th, td { padding: .35rem .65rem .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
+    th { font-weight: 650; }
+    .room { display: grid; min-height: 12rem; place-items: center; margin-top: .65rem; border-radius: .45rem; border: 1px solid var(--line); background-color: #d7d5cb; background-image: linear-gradient(145deg, #fff4, #70654b22); box-shadow: inset 0 -3rem 0 #8a765b50; }
+    .stone { width: 74%; height: 7.5rem; border-radius: .15rem; box-shadow: 0 .3rem .7rem #161b1960; border: 1px solid #353d3650; }
+    .stone[data-placement="Countertop"] { height: 2rem; transform: translateY(2.5rem) skewX(-12deg); }
+    .stone[data-finish="Carrara"] { background: repeating-linear-gradient(145deg, #f9f8f5 0 25px, #c7cbcb 36px, #efeeeb 43px, #fff 54px); }
+    .stone[data-finish="Emperador"] { background: repeating-linear-gradient(123deg, #5a3b33 0 24px, #ae9a79 39px, #795b4b 44px, #4e352c 62px); }
+    .stone[data-finish="Nero"] { background: repeating-linear-gradient(161deg, #222723 0 25px, #414741 37px, #c5c9bd 43px, #242923 48px, #151a18 63px); }
+    @media (max-width: 62rem) {
+      .section-head { flex-direction: column; align-items: start; }
+      .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wrap { width: calc(100% - 3rem); }
+    }
+    @media (max-width: 43rem) {
+      .hero, .about-grid { grid-template-columns: 1fr; }
+      .hero { gap: 1.3rem; }
+      .profile-panel { min-height: 12rem; }
+      .topbar-inner { min-height: 3.65rem; }
+      .brand-name { display: none; }
+      .wrap { width: calc(100% - 2rem); }
+      .role-entry { grid-template-columns: 1fr; gap: .3rem; }
+      .dialog-head, .dialog-content { padding-inline: .9rem; }
+    }
+    @media (max-width: 32rem) { .projects { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      :root { --paper: white; --panel: white; }
+      .wrap { width: 100%; }
+      .topbar, footer, .skip, .filters, .card .actions, dialog, .profile-panel a, #print-button { display: none !important; }
+      .hero { display: block; padding: 0 0 1rem; }
+      .profile-panel { display: none; }
+      .section { padding-block: 1rem; }
+      h1 { font-size: 36pt; }
+      .section-head { margin-bottom: .5rem; }
+      .section-head h2 { font-size: 22pt; }
+      .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card, .about-panel, .role-entry { break-inside: avoid; }
+      .card, .about-panel { padding: .6rem; }
+      .contact a { padding: 0 .4rem 0 0; min-height: 0; border: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="topbar" id="top">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Mohammed Albarazi, home">
+        <span class="mark" aria-hidden="true">MA</span>
+        <span class="brand-name" aria-hidden="true">Mohammed Albarazi</span>
+      </a>
+      <nav class="navigation" aria-label="Portfolio">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Timeline</a>
+        <a href="#interests">Interests</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <p class="role">AI Solutions Developer</p>
+        <h1 id="name">Mohammed<br>Albarazi</h1>
+        <p class="hero-description">I build AI agents, RAG systems, machine learning models, and full-stack applications. I’m interested in applying AI and automation to harder problems in real business workflows.</p>
+        <div class="contact" aria-label="Contact">
+          <a href="https://www.linkedin.com/in/mohammed-albarazi-156116310">LinkedIn</a>
+          <a href="https://github.com/MohammedAlbarazi">GitHub</a>
+          <a href="mailto:Sgadty7@gmail.com">Sgadty7@gmail.com</a>
+          <a href="tel:+966582672547">+966 58 267 2547</a>
+        </div>
+      </div>
+      <aside class="profile-panel" aria-labelledby="current-role">
+        <p class="location">Jeddah, Saudi Arabia</p>
+        <h2 id="current-role">ASB Real Estate Group</h2>
+        <p>I build and maintain listing data pipelines and develop Arabic LLM workflows for property marketing.</p>
+        <a href="#experience">See work timeline</a>
+      </aside>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Projects</h2>
+        <div class="filters" id="filters" aria-label="Filter projects"></div>
+      </div>
+      <div class="projects" id="project-grid"></div>
+      <noscript><p>Enable JavaScript to explore the project demos and work timeline.</p></noscript>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="section-head"><h2 id="experience-title">Work timeline</h2></div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section class="section" id="interests" aria-labelledby="interests-title">
+      <div class="section-head"><h2 id="interests-title">Interests &amp; background</h2></div>
+      <div class="about-grid">
+        <article class="about-panel">
+          <h3>What I want to work on</h3>
+          <ul class="interest-list">
+            <li><strong>AI agents and automation.</strong> Connecting models, data, and tools to carry out multi-step workflows.</li>
+            <li><strong>Retrieval and NLP.</strong> Building systems that find the right evidence, cite their sources, and can be evaluated.</li>
+            <li><strong>Applied machine learning.</strong> Scoring risk, detecting anomalies, and getting useful predictions into applications.</li>
+            <li><strong>Full-stack engineering.</strong> Taking an idea from the data model through to a deployed product people can use.</li>
+          </ul>
+        </article>
+        <article class="about-panel">
+          <h3>Education</h3>
+          <p><strong>B.Sc. in Computer Science, AI focus</strong><br>Effat University · Jeddah · 2026</p>
+          <p>Selected coursework in AI, machine learning fundamentals, and data analysis with Python.</p>
+          <p>Arabic (native) · English (professional working proficiency)</p>
+        </article>
+        <article class="about-panel">
+          <h3>Tools I work with</h3>
+          <dl class="tools">
+            <div><dt>Languages</dt><dd>Python, SQL, TypeScript, JavaScript, PHP</dd></div>
+            <div><dt>AI &amp; data</dt><dd>Cohere, scikit-learn, pandas, Qdrant, SQLite, PyMuPDF</dd></div>
+            <div><dt>Web &amp; cloud</dt><dd>Next.js, React, FastAPI, Streamlit, Tailwind CSS, Prisma, Cloudflare Workers, D1 and R2</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Mohammed Albarazi · Jeddah, Saudi Arabia</span>
+      <div class="actions">
+        <button class="button" type="button" id="print-button">Print portfolio</button>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="demo-dialog" aria-labelledby="demo-title">
+    <div class="dialog-head">
+      <div>
+        <p class="role" id="demo-kind">Interactive demo</p>
+        <h2 id="demo-title"></h2>
+      </div>
+      <form method="dialog"><button class="button" type="submit" autofocus>Close</button></form>
+    </div>
+    <div class="dialog-content" id="demo-body"></div>
+  </dialog>
+
+  <script>
+    "use strict";
+
+    // Edit these project and timeline records to update the portfolio.
+    // EnterpriseAgent's description, status and demo are grouped under "enterprise".
+    const projects = [
+      {
+        id: "enterprise",
+        title: "EnterpriseAgent",
+        category: "AI & ML",
+        context: "Financial compliance assistant",
+        status: "In progress",
+        featured: true,
+        description: "Answers finance policy questions with citations and checks invoices and payments against approval rules.",
+        detail: "The prototype flagged 40 seeded violations across 500 synthetic invoices, including SAR 505,290 in simulated overpayments.",
+        stack: ["RAG", "Cohere", "Qdrant", "SQLite", "pandas"],
+        demo: {
+          kind: "Preview",
+          note: "This preview uses scripted answers and synthetic records while I finish the project.",
+          render: caseDemo,
+          field: "Choose a question or check",
+          examples: [
+            ["Who approves an invoice of SAR 80,000?", "Finance director approval required",
+              "Invoices exceeding SAR 50,000 need finance director approval before payment.",
+              "Sample finance policy · Invoice approvals, §1"],
+            ["Can a manager approve exactly SAR 50,000?", "Manager or finance director approval required",
+              "The manager can approve an invoice of SAR 50,000. The higher approval threshold applies to amounts above SAR 50,000.",
+              "Sample finance policy · Invoice approvals, §1"],
+            ["Review an invoice with two matching payments", "Potential overpayment of SAR 76,170",
+              "The invoice is for SAR 76,170. Two payments total SAR 152,340. The check subtracts the invoice amount from total payments and flags the difference.",
+              "Synthetic records · Invoice INV-021 and its payment records"],
+            ["Check a payment made before approval", "Payment failed the approval check",
+              "The payment was made on 10 June and the approval was recorded on 12 June. Flag this record because approval must precede payment.",
+              "Sample finance policy · Payment approvals, §2"]
+          ]
+        }
+      },
+      {
+        id: "asb-platform",
+        title: "ASB Real Estate Platform",
+        category: "Full stack",
+        context: "ASB Real Estate Group",
+        status: "Live",
+        featured: true,
+        description: "A bilingual property platform with listings, buyer and seller forms, an admin dashboard, and WhatsApp enquiries.",
+        stack: ["Next.js", "Cloudflare Workers", "D1", "R2", "Prisma"],
+        live: "https://asb-aqar.com/",
+        demo: {
+          note: "Filter sample listings to see the browsing flow. The live site has the actual listings and forms.",
+          render: searchDemo,
+          label: "Search by property type or district",
+          columns: ["Property", "District", "Area"],
+          rows: [
+            ["Residential land", "Al Amwaj", "800 m²"],
+            ["Apartment", "Al Safa", "150 m²"],
+            ["Villa", "Al Rawdah", "420 m²"]
+          ]
+        }
+      },
+      {
+        id: "claims",
+        title: "Claims Risk Detection",
+        category: "AI & ML",
+        context: "Fraud, waste & abuse prototype",
+        featured: true,
+        description: "Trained Random Forest and Isolation Forest models for claim risk scoring, served through FastAPI with a Next.js dashboard.",
+        detail: "The evaluation reached 0.85 PR-AUC on synthetic test data.",
+        stack: ["scikit-learn", "FastAPI", "Next.js"],
+        demo: {
+          note: "Choose a fictional claim to see example triage results. The numbers are preset scores on a 0–1 scale.",
+          render: caseDemo,
+          field: "Sample claim",
+          examples: [
+            ["Routine consultation", "0.07 · Low risk",
+              "The example claim has a typical charge and no duplicate indicators.",
+              "Example outcome · Standard processing"],
+            ["Unusually high charge", "0.64 · Review",
+              "The example charge is higher than similar claims from the same service category.",
+              "Example outcome · Check the billed service"],
+            ["Potential duplicate claim", "0.91 · High priority",
+              "Two fictional claims share the same member, service date, procedure, and billed amount.",
+              "Example outcome · Send for manual review"]
+          ]
+        }
+      },
+      {
+        id: "market-pipeline",
+        title: "Real Estate Listing Pipeline",
+        category: "Automation",
+        context: "ASB Real Estate Group",
+        description: "Build and maintain weekly data pipelines that collect real estate listings and make them searchable.",
+        stack: ["Data pipelines", "Data collection", "Search"],
+        demo: {
+          note: "Search normalized fictional records by district, property type, or offer versus request.",
+          render: searchDemo,
+          label: "Search the weekly records",
+          columns: ["Type", "District", "Property", "Area"],
+          rows: [
+            ["Offer", "Al Amwaj", "Residential land", "800 m²"],
+            ["Request", "Al Safa", "Apartment", "120–180 m²"],
+            ["Offer", "Al Rawdah", "Villa", "420 m²"],
+            ["Request", "Al Shati", "Residential land", "500–900 m²"]
+          ]
+        }
+      },
+      {
+        id: "arabic-workflows",
+        title: "Arabic Property Marketing Workflows",
+        category: "Automation",
+        context: "ASB Real Estate Group",
+        description: "Develop LLM workflows for Arabic property descriptions and campaign content.",
+        stack: ["LLM integration", "Arabic NLP", "Prompt engineering"],
+        demo: {
+          note: "Enter sample listing details to see a template-based preview of an Arabic property draft.",
+          render: arabicListingDemo
+        }
+      },
+      {
+        id: "neurogrid",
+        title: "NeuroGrid",
+        category: "Edge & IoT",
+        context: "Edge AI and energy management",
+        description: "Built an edge AI system that optimizes energy use in real time and recovers automatically from faults.",
+        stack: ["Edge AI", "IoT", "Fault recovery"],
+        demo: {
+          note: "Change the demand and node status in a simplified simulation of load reduction and failover.",
+          render: caseDemo,
+          field: "Operating scenario",
+          examples: [
+            ["Typical demand", "Primary node · Normal operation",
+              "Demand is 640 W. The system keeps all six sample loads online.", "Simulated output · 640 W delivered"],
+            ["Demand exceeds available power", "Primary node · Load reduction",
+              "Demand is 920 W against an 800 W budget. The controller defers a 150 W noncritical load.", "Simulated output · 770 W delivered"],
+            ["Primary node fault", "Standby node · Recovery",
+              "The standby node takes control and maintains all four critical loads while two noncritical loads are deferred.", "Simulated output · Four critical loads online"]
+          ]
+        }
+      },
+      {
+        id: "invoice-search",
+        title: "Invoice Search",
+        category: "Automation",
+        context: "FMC Marble Trading Company",
+        description: "Built a Streamlit app that extracts PDF invoice text with PyMuPDF and makes it searchable using SQLite FTS5.",
+        stack: ["Streamlit", "PyMuPDF", "SQLite FTS5"],
+        demo: {
+          note: "Search sample extracted invoice records by invoice number, supplier, or line item.",
+          render: searchDemo,
+          label: "Search invoice text",
+          columns: ["Invoice", "Supplier", "Line item"],
+          rows: [
+            ["INV-101", "Sample Stone Supply", "Carrara marble slab"],
+            ["INV-102", "Sample Freight Co.", "Warehouse delivery"],
+            ["INV-103", "Sample Stone Supply", "Black granite tiles"]
+          ]
+        }
+      },
+      {
+        id: "marble",
+        title: "Marble Product Visualizer",
+        category: "Full stack",
+        context: "FMC Marble Trading Company",
+        description: "Built an interactive Next.js product visualizer for comparing marble finishes.",
+        stack: ["Next.js", "React"],
+        demo: {
+          note: "Try illustrated finishes and placements to see how the comparison works.",
+          render: marbleDemo
+        }
+      },
+      {
+        id: "fmc-collection",
+        title: "Web Data Collection",
+        category: "Automation",
+        context: "FMC Marble Trading Company",
+        description: "Automated web data collection during my software development internship.",
+        stack: ["Web data collection", "Automation"],
+        demo: {
+          note: "This example shows a typical cleanup step on fictional product records after collection.",
+          render: caseDemo,
+          field: "Pipeline stage",
+          examples: [
+            ["1 · Collect records", "Three raw records collected",
+              "The sample feed contains “Carrara White”, “ carrara white ”, and “Nero Black”.",
+              "Illustrative input"],
+            ["2 · Normalize fields", "Product names standardized",
+              "Trim whitespace and normalize case to get “carrara white”, “carrara white”, and “nero black”.",
+              "Illustrative transformation"],
+            ["3 · Remove duplicates", "Two unique records ready",
+              "The resulting list contains “carrara white” and “nero black”.",
+              "Illustrative output"]
+          ]
+        }
+      },
+      {
+        id: "reporting",
+        title: "Internal Records & Reporting",
+        category: "Automation",
+        context: "USBO",
+        description: "Automated reporting workflows and built an internal database to organize records.",
+        stack: ["Reporting", "Data organization", "Workflow automation"],
+        demo: {
+          note: "Filter fictional records to see a live count of the entries that match a report.",
+          render: searchDemo,
+          label: "Filter by record, department, or status",
+          columns: ["Record", "Department", "Status"],
+          rows: [
+            ["R-001", "Operations", "Open"],
+            ["R-002", "Finance", "Complete"],
+            ["R-003", "Operations", "In review"],
+            ["R-004", "Admin", "Complete"]
+          ]
+        }
+      },
+      {
+        id: "luna",
+        title: "Luna Beauty AI Receptionist",
+        category: "AI & ML",
+        context: "Synchro · Independent prototype",
+        description: "Built a local Arabic AI receptionist prototype with a WhatsApp-style client conversation for a fictional beauty salon.",
+        stack: ["AI agents", "Arabic conversation", "Workflow design"],
+        demo: {
+          note: "Pick a message to see a scripted Saudi Arabic reply for the fictional salon.",
+          render: caseDemo,
+          field: "Example client message",
+          direction: "rtl",
+          examples: [
+            ["أبغى أحجز موعد", "لونا بيوتي", "حياك الله! وش الخدمة اللي تبغينها، وأي يوم يناسبك؟", ""],
+            ["وش الخدمات عندكم؟", "لونا بيوتي", "عندنا قص وتصفيف الشعر والعناية بالأظافر. وش الخدمة اللي حابة تعرفين عنها أكثر؟", ""],
+            ["ممكن أغير موعدي؟", "لونا بيوتي", "أكيد، أرسلي وقت موعدك الحالي واليوم اللي يناسبك ونشوف لك المواعيد المتاحة.", ""]
+          ]
+        }
+      }
+    ];
+
+    const experience = [
+      {
+        dates: "Jul 2026 – Present",
+        title: "AI Solutions Developer",
+        company: "Abdullah Sulaiman Al-Balawi Real Estate Group",
+        work: [
+          "Built and deployed a bilingual real estate platform with listings, buyer and seller forms, an admin dashboard, and WhatsApp integration.",
+          "Build and maintain weekly data pipelines that collect Saudi real estate listings and make them searchable.",
+          "Develop LLM workflows that generate Arabic property descriptions and campaign content."
+        ],
+        projects: ["asb-platform", "market-pipeline", "arabic-workflows"]
+      },
+      {
+        dates: "Apr 2026 – Jul 2026",
+        title: "Software Development Intern",
+        company: "FMC Marble Trading Company",
+        work: [
+          "Built a Python and Streamlit app that extracts text from PDF invoices with PyMuPDF and indexes it with SQLite FTS5.",
+          "Automated web data collection.",
+          "Built an interactive marble product visualizer in Next.js."
+        ],
+        projects: ["invoice-search", "fmc-collection", "marble"]
+      },
+      {
+        dates: "Feb 2026 – Apr 2026",
+        title: "Software Development Intern",
+        company: "USBO",
+        work: [
+          "Automated reporting workflows.",
+          "Built an internal database to organize records."
+        ],
+        projects: ["reporting"]
+      },
+      {
+        dates: "Ongoing",
+        title: "Freelance Technology Specialist",
+        company: "",
+        work: ["Configure devices, deploy systems, and troubleshoot technical issues for clients."],
+        projects: []
+      }
+    ];
+
+    const grid = document.querySelector("#project-grid");
+    const filters = document.querySelector("#filters");
+    const dialog = document.querySelector("#demo-dialog");
+    const demoBody = document.querySelector("#demo-body");
+    const projectsById = new Map(projects.map(project => [project.id, project]));
+    let activeFilter = "All";
+    let previousFocus;
+    let prePrintFilter;
+
+    function element(tag, className, content) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (content !== undefined) node.textContent = content;
+      return node;
+    }
+
+    function link(text, href, className) {
+      const node = element("a", className, text);
+      node.href = href;
+      return node;
+    }
+
+    function button(text, className = "button") {
+      const node = element("button", className, text);
+      node.type = "button";
+      return node;
+    }
+
+    function list(items, className) {
+      const node = element("ul", className);
+      for (const item of items) node.append(element("li", "", item));
+      return node;
+    }
+
+    function renderCard(project) {
+      const card = element("article", "card");
+      card.id = "project-" + project.id;
+      if (project.featured) card.dataset.featured = "";
+      const top = element("div", "card-top");
+      top.append(element("span", "", project.context));
+      if (project.status) top.append(element("span", "status", project.status));
+      card.append(top, element("h3", "", project.title), element("p", "", project.description));
+      if (project.detail) card.append(element("p", "detail", project.detail));
+      card.append(list(project.stack, "tags"));
+
+      const actions = element("div", "actions");
+      const demoButton = button(project.demo.kind === "Preview" ? "Open preview" : "Try demo", project.featured ? "button primary" : "button");
+      demoButton.setAttribute("aria-label", demoButton.textContent + " for " + project.title);
+      demoButton.addEventListener("click", () => openDemo(project));
+      actions.append(demoButton);
+
+      if (project.live) actions.append(link("Visit live site", project.live, "button"));
+      card.append(actions);
+      return card;
+    }
+
+    function renderProjects(category = activeFilter) {
+      activeFilter = category;
+      for (const filter of filters.children) {
+        filter.setAttribute("aria-pressed", String(filter.textContent === category));
+      }
+      const visible = category === "All" ? projects : projects.filter(project => project.category === category);
+      grid.replaceChildren(...visible.map(renderCard));
+    }
+
+    function renderTimeline() {
+      const timeline = document.querySelector("#timeline");
+      for (const entry of experience) {
+        const item = element("li", "role-entry");
+        const content = element("div");
+        const title = entry.company ? entry.title + " · " + entry.company : entry.title;
+        content.append(element("h3", "", title), list(entry.work));
+        if (entry.projects.length) {
+          const related = element("div", "related");
+          for (const id of entry.projects) {
+            const project = projectsById.get(id);
+            const projectLink = link(project.title, "#project-" + id);
+            projectLink.addEventListener("click", () => {
+              if (activeFilter !== "All" && activeFilter !== project.category) renderProjects("All");
+            });
+            related.append(projectLink);
+          }
+          content.append(related);
+        }
+        item.append(element("span", "dates", entry.dates), content);
+        timeline.append(item);
+      }
+    }
+
+    function openDemo(project) {
+      previousFocus = document.activeElement;
+      document.querySelector("#demo-title").textContent = project.title;
+      document.querySelector("#demo-kind").textContent = project.demo.kind === "Preview" ? "Project preview" : "Interactive demo";
+      demoBody.replaceChildren(element("p", "demo-note", project.demo.note));
+      project.demo.render(project.demo, demoBody);
+      dialog.showModal();
+    }
+
+    function field(label, control) {
+      const node = element("label", "field");
+      node.append(element("span", "", label), control);
+      return node;
+    }
+
+    function select(options) {
+      const control = element("select");
+      for (const choice of options) control.append(element("option", "", choice));
+      return control;
+    }
+
+    function demoOutput(parent) {
+      const region = element("div", "demo-output");
+      region.setAttribute("aria-live", "polite");
+      parent.append(region);
+      return region;
+    }
+
+    function showResult(output, title, description, source) {
+      output.replaceChildren(element("h3", "", title), element("p", "", description));
+      if (source) output.append(element("p", "result-source", source));
+    }
+
+    function caseDemo(config, root) {
+      const control = select(config.examples.map(example => example[0]));
+      const controls = element("div", "demo-controls");
+      controls.append(field(config.field, control));
+      root.append(controls);
+      const output = demoOutput(root);
+      if (config.direction) {
+        output.dir = config.direction;
+        output.lang = "ar";
+        control.dir = config.direction;
+        control.lang = "ar";
+      }
+
+      const update = () => {
+        const [, title, description, source] = config.examples[control.selectedIndex];
+        showResult(output, title, description, source);
+      };
+      control.addEventListener("change", update);
+      update();
+    }
+
+    function table(columns, rows) {
+      const container = element("div", "table-scroll");
+      const data = element("table");
+      const head = data.createTHead().insertRow();
+      for (const column of columns) {
+        const cell = element("th", "", column);
+        cell.scope = "col";
+        head.append(cell);
+      }
+      const body = data.createTBody();
+      for (const row of rows) {
+        const line = body.insertRow();
+        for (const value of row) line.insertCell().textContent = value;
+      }
+      container.append(data);
+      return container;
+    }
+
+    function searchDemo(config, root) {
+      const control = element("input");
+      control.type = "search";
+      control.autocomplete = "off";
+      const controls = element("div", "demo-controls");
+      controls.append(field(config.label, control));
+      root.append(controls);
+      const output = demoOutput(root);
+
+      const update = () => {
+        const terms = control.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+        const matches = config.rows.filter(row => {
+          const value = row.join(" ").toLocaleLowerCase();
+          return terms.every(term => value.includes(term));
+        });
+        output.replaceChildren(element("h3", "", matches.length === 1 ? "1 matching record" : matches.length + " matching records"));
+        if (matches.length) output.append(table(config.columns, matches));
+      };
+      control.addEventListener("input", update);
+      update();
+    }
+
+    function arabicListingDemo(config, root) {
+      const property = select(["أرض سكنية", "فيلا", "شقة"]);
+      property.lang = "ar";
+      const district = element("input");
+      district.value = "الأمواج";
+      district.lang = "ar";
+      district.dir = "auto";
+      district.required = true;
+      district.maxLength = 60;
+      const area = element("input");
+      area.type = "number";
+      area.value = "800";
+      area.min = "1";
+      area.max = "1000000";
+      area.required = true;
+
+      const form = element("form", "demo-controls");
+      const generate = element("button", "button primary", "Generate draft");
+      generate.type = "submit";
+      form.append(field("Property type", property), field("District", district), field("Area (m²)", area), generate);
+      root.append(form);
+      const output = demoOutput(root);
+      output.lang = "ar";
+      output.dir = "rtl";
+
+      const update = () => {
+        const locality = district.value.trim();
+        if (!locality) {
+          showResult(output, "أضف اسم الحي", "اكتب اسم الحي لتوليد مسودة الإعلان.");
+          return;
+        }
+        showResult(output, "مسودة إعلان",
+          property.value + " للبيع في حي " + locality + " بمساحة " + Number(area.value).toLocaleString("en-US") + " م². تواصل معنا لمزيد من التفاصيل.");
+      };
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        update();
+      });
+      update();
+    }
+
+    function marbleDemo(config, root) {
+      const finish = select(["Carrara", "Emperador", "Nero"]);
+      const placement = select(["Wall", "Countertop"]);
+      const controls = element("div", "demo-controls");
+      controls.append(field("Finish", finish), field("Placement", placement));
+      root.append(controls);
+      const output = demoOutput(root);
+      const heading = element("h3");
+      const room = element("div", "room");
+      room.setAttribute("aria-hidden", "true");
+      const stone = element("div", "stone");
+      room.append(stone);
+      output.append(heading, room);
+
+      const update = () => {
+        heading.textContent = finish.value + " · " + placement.value;
+        stone.dataset.finish = finish.value;
+        stone.dataset.placement = placement.value;
+      };
+      finish.addEventListener("change", update);
+      placement.addEventListener("change", update);
+      update();
+    }
+
+    for (const category of ["All", ...new Set(projects.map(project => project.category))]) {
+      const filter = button(category, "filter");
+      filter.addEventListener("click", () => renderProjects(category));
+      filters.append(filter);
+    }
+
+    dialog.addEventListener("close", () => {
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    });
+    window.addEventListener("beforeprint", () => {
+      prePrintFilter = activeFilter;
+      if (activeFilter !== "All") renderProjects("All");
+    });
+    window.addEventListener("afterprint", () => {
+      if (prePrintFilter && prePrintFilter !== activeFilter) renderProjects(prePrintFilter);
+    });
+    document.querySelector("#print-button").addEventListener("click", () => window.print());
+    renderProjects();
+    renderTimeline();
+  </script>
+</body>
+</html>
