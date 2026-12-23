@@ -41,7 +41,20 @@
     .navigation { display: flex; gap: clamp(.8rem, 3vw, 2rem); flex-wrap: wrap; }
     .navigation a { color: var(--muted); font-size: .9rem; font-weight: 650; text-decoration: none; }
     .navigation a:hover, .navigation a:focus-visible { color: var(--deep); text-decoration: underline; }
-    .hero { padding-block: clamp(3.3rem, 7vw, 6.5rem) clamp(3rem, 6vw, 5rem); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(19rem, 1fr); gap: 2rem; align-items: center; padding-block: clamp(3.3rem, 7vw, 6.5rem) clamp(3rem, 6vw, 5rem); }
+    .spotlight {
+      padding: clamp(1.4rem, 3vw, 2.5rem);
+      border-radius: .9rem;
+      background: linear-gradient(35deg, var(--deep) 30%, transparent),
+        repeating-linear-gradient(0deg, transparent 0 31px, #80bb9b24 31px 32px),
+        repeating-linear-gradient(90deg, transparent 0 31px, #80bb9b24 31px 32px), var(--deep);
+      color: #f4fff5;
+    }
+    .spotlight h2 { font-size: clamp(1.8rem, 3.1vw, 2.6rem); margin-bottom: .8rem; }
+    .spotlight h3 { font-size: .95rem; color: #bde3c4; margin-bottom: .6rem; }
+    .spotlight p { color: #d5e8dc; }
+    .spotlight .interests { margin-top: 1.4rem; border-top: 1px solid #ffffff40; padding-top: 1.2rem; }
+    .about-panel h3:not(:first-child) { margin-top: 1.4rem; }
     .role { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .875rem; color: var(--teal); margin-bottom: 1rem; }
     h1 { font-size: clamp(3.1rem, 7.7vw, 7rem); }
     .hero-description { font-size: clamp(1rem, 1.6vw, 1.19rem); max-width: 42rem; margin-block: 1.35rem 1.65rem; color: var(--muted); }
@@ -52,6 +65,7 @@
       padding: .4rem .77rem; text-decoration: none; font-size: .88rem; font-weight: 650;
     }
     .contact a { overflow-wrap: anywhere; max-width: 100%; }
+    .contact a[href^="mailto:"] { color: var(--teal); text-decoration: underline; }
     .contact a:hover, .button:hover, .filter:hover { border-color: var(--teal); background: var(--mint); }
     .button.primary, .filter[aria-pressed="true"] { color: white; background: var(--deep); border-color: var(--deep); }
     .button.primary:hover { background: var(--teal); }
@@ -87,7 +101,7 @@
     .interest-list { list-style: none; padding: 0; margin: 0; }
     .interest-list li + li { border-top: 1px solid var(--line); margin-top: .7rem; padding-top: .7rem; }
     .tools { margin: .7rem 0 0; display: grid; gap: .45rem; }
-    .tools div { display: grid; grid-template-columns: 6.3rem 1fr; gap: .5rem; }
+    .tools div { display: grid; grid-template-columns: 15rem 1fr; gap: 1rem; padding-block: .75rem; border-bottom: 1px solid var(--line); }
     .tools dt { font-weight: 650; }
     .tools dd { margin: 0; color: var(--muted); }
     footer { border-top: 1px solid var(--line); padding-block: 1.2rem; color: var(--muted); font-size: .9rem; }
@@ -96,6 +110,11 @@
       .section-head { flex-direction: column; align-items: start; }
       .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .wrap { width: calc(100% - 3rem); }
+    }
+    @media (max-width: 50rem) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .tools div { grid-template-columns: 1fr; gap: .15rem; }
+      .topbar-inner { flex-wrap: wrap; padding-block: .7rem; }
     }
     @media (max-width: 43rem) {
       .about-grid { grid-template-columns: 1fr; }
@@ -110,6 +129,7 @@
       :root { --paper: white; --panel: white; }
       .wrap { width: 100%; }
       .topbar, footer, .skip, .filters, .card .actions, #print-button { display: none !important; }
+      .spotlight { display: none; }
       .hero { display: block; padding: 0 0 1rem; }
       .section { padding-block: 1rem; }
       h1 { font-size: 36pt; }
@@ -134,21 +154,32 @@
         <a href="#projects">Projects</a>
         <a href="#experience">Timeline</a>
         <a href="#interests">Interests</a>
+        <a href="#skills">Skills</a>
       </nav>
     </div>
   </header>
 
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="name">
-      <p class="role">AI Solutions Developer · Jeddah, Saudi Arabia</p>
-      <h1 id="name">Mohammed Albarazi</h1>
-      <p class="hero-description">I build AI agents, RAG systems, machine learning models, and full-stack applications. I’m interested in applying AI and automation to harder problems in real business workflows.</p>
-      <div class="contact" aria-label="Contact">
-        <a href="https://www.linkedin.com/in/mohammed-albarazi-156116310">LinkedIn</a>
-        <a href="https://github.com/MohammedAlbarazi">GitHub</a>
-        <a href="mailto:Sgadty7@gmail.com">Sgadty7@gmail.com</a>
-        <a href="tel:+966582672547">+966 58 267 2547</a>
+      <div>
+        <p class="role">AI Solutions Developer · Jeddah, Saudi Arabia</p>
+        <h1 id="name">Mohammed Albarazi</h1>
+        <p class="hero-description">I build AI agents, RAG systems, machine learning models, and full-stack applications. I’m interested in applying AI and automation to harder problems in real business workflows.</p>
+        <div class="contact" aria-label="Contact">
+          <a href="https://www.linkedin.com/in/mohammed-albarazi-156116310">LinkedIn</a>
+          <a href="https://github.com/MohammedAlbarazi">GitHub</a>
+          <a href="mailto:Sgadty7@gmail.com">Sgadty7@gmail.com</a>
+          <a href="tel:+966582672547">+966 58 267 2547</a>
+        </div>
       </div>
+      <aside class="spotlight" aria-label="Current project and interests">
+        <h3>What I’m working on now</h3>
+        <h2>EnterpriseAgent</h2>
+        <p>I’m building a financial compliance assistant that cites company policies and flags invoices and payments that break approval rules.</p>
+        <h3 class="interests">Interests</h3>
+        <strong>AI agents and automation</strong><br>
+        <strong>Applied machine learning</strong>
+      </aside>
     </section>
 
     <section class="section" id="projects" aria-labelledby="projects-title">
@@ -174,24 +205,39 @@
             <li><strong>AI agents and automation.</strong> Connecting models, data, and tools to carry out multi-step workflows.</li>
             <li><strong>Retrieval and NLP.</strong> Building systems that find the right evidence, cite their sources, and can be evaluated.</li>
             <li><strong>Applied machine learning.</strong> Scoring risk, detecting anomalies, and getting useful predictions into applications.</li>
-            <li><strong>Full-stack engineering.</strong> Taking an idea from the data model through to a deployed product people can use.</li>
+            <li><strong>Forward deployed engineering (FDE).</strong> Working directly with clients to understand their workflows and build software that fits them.</li>
+            <li><strong>Software development and full-stack engineering.</strong> Taking an idea from the data model through to a deployed product people can use.</li>
           </ul>
         </article>
         <article class="about-panel">
           <h3>Education</h3>
-          <p><strong>B.Sc. in Computer Science, AI focus</strong><br>Effat University · Jeddah · 2026</p>
-          <p>Selected coursework in AI, machine learning fundamentals, and data analysis with Python.</p>
-          <p>Arabic (native) · English (professional working proficiency)</p>
-        </article>
-        <article class="about-panel">
-          <h3>Tools I work with</h3>
-          <dl class="tools">
-            <div><dt>Languages</dt><dd>Python, SQL, TypeScript, JavaScript, PHP</dd></div>
-            <div><dt>AI &amp; data</dt><dd>Cohere, scikit-learn, pandas, Qdrant, SQLite, PyMuPDF</dd></div>
-            <div><dt>Web &amp; cloud</dt><dd>Next.js, React, FastAPI, Streamlit, Tailwind CSS, Prisma, Cloudflare Workers, D1 and R2</dd></div>
-          </dl>
+          <p><strong>B.Sc. in Computer Science · AI Specialist</strong><br>Effat University · Jeddah · 2026</p>
+          <h3>Selected coursework</h3>
+          <p>Natural Language Processing (NLP), Internet of Things (IoT), Machine Learning (ML), Data Science, and Big Data Analysis</p>
+          <h3>Certificates</h3>
+          <p><a href="https://coursera.org/share/f6510fe05f58729ba43e9f3352a263e1">Introduction to DevOps</a><br>IBM · Coursera · December 2025</p>
         </article>
       </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="section-head"><h2 id="skills-title">Skills</h2></div>
+      <dl class="tools">
+        <div><dt>Applied AI</dt><dd>AI agents, workflow automation, LLM integration, RAG, NLP, embeddings, semantic search, reranking, Cohere</dd></div>
+        <div><dt>Machine learning &amp; data</dt><dd>Anomaly detection, supervised and unsupervised learning, feature engineering, model evaluation, scikit-learn, pandas, PyMuPDF</dd></div>
+        <div><dt>Programming</dt><dd>Python, SQL, TypeScript, JavaScript, PHP</dd></div>
+        <div><dt>Full-stack development</dt><dd>Next.js, React, FastAPI, REST APIs, Prisma, Streamlit, Tailwind CSS</dd></div>
+        <div><dt>Databases &amp; deployment</dt><dd>SQLite, Qdrant, Cloudflare Workers, D1, R2, Git</dd></div>
+        <div><dt>Professional skills</dt><dd>Problem solving, client-facing experience, sales</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" aria-labelledby="languages-title">
+      <div class="section-head"><h2 id="languages-title">Spoken languages</h2></div>
+      <dl class="tools">
+        <div><dt>Arabic</dt><dd>Native</dd></div>
+        <div><dt>English</dt><dd>Professional working proficiency</dd></div>
+      </dl>
     </section>
   </main>
 
