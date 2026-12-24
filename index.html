@@ -74,7 +74,8 @@
     .section-head h2 { font-size: clamp(2.45rem, 4.6vw, 4rem); }
     .filters { display: flex; gap: .4rem; flex-wrap: wrap; }
     .filter { border-radius: 2rem; min-height: 2.45rem; }
-    .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+    .card:target { outline: 2px solid var(--teal); scroll-margin-top: 1rem; }
     .card { padding: 1.2rem; display: flex; flex-direction: column; align-items: start; gap: .8rem; background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; }
     .card[data-featured] { background: #edf5ed; border-color: #bfd6c3; }
     .card-top { display: flex; width: 100%; flex-wrap: wrap; gap: .35rem .75rem; justify-content: space-between; align-items: center; color: var(--muted); font-size: .86rem; }
@@ -108,13 +109,12 @@
     .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: .6rem 1rem; flex-wrap: wrap; }
     @media (max-width: 62rem) {
       .section-head { flex-direction: column; align-items: start; }
-      .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar-inner { flex-wrap: wrap; padding-block: .7rem; }
       .wrap { width: calc(100% - 3rem); }
     }
     @media (max-width: 50rem) {
       .hero { grid-template-columns: minmax(0, 1fr); }
       .tools div { grid-template-columns: 1fr; gap: .15rem; }
-      .topbar-inner { flex-wrap: wrap; padding-block: .7rem; }
     }
     @media (max-width: 43rem) {
       .about-grid { grid-template-columns: 1fr; }
@@ -133,7 +133,8 @@
       .hero { display: block; padding: 0 0 1rem; }
       .section { padding-block: 1rem; }
       h1 { font-size: 36pt; }
-      .section-head { margin-bottom: .5rem; }
+      .section-head { margin-bottom: .5rem; break-after: avoid; }
+      .tools div, .interest-list li { break-inside: avoid; }
       .section-head h2 { font-size: 22pt; }
       .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .card, .about-panel, .role-entry { break-inside: avoid; }
@@ -151,10 +152,12 @@
         <span class="brand-name" aria-hidden="true">Mohammed Albarazi</span>
       </a>
       <nav class="navigation" aria-label="Portfolio">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Timeline</a>
-        <a href="#interests">Interests</a>
+        <a href="#projects">Featured</a>
+        <a href="#experience">Experience</a>
+        <a href="#other-projects">Other projects</a>
         <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#interests">Interests</a>
       </nav>
     </div>
   </header>
@@ -184,44 +187,27 @@
 
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="section-head">
-        <h2 id="projects-title">Projects</h2>
-        <div class="filters" id="filters" aria-label="Filter projects"></div>
+        <h2 id="projects-title">Featured projects</h2>
       </div>
-      <div class="projects" id="project-grid"></div>
+      <div class="projects" id="featured-grid"></div>
       <noscript><p>Enable JavaScript to view the projects and work timeline.</p></noscript>
     </section>
 
     <section class="section" id="experience" aria-labelledby="experience-title">
-      <div class="section-head"><h2 id="experience-title">Work timeline</h2></div>
+      <div class="section-head"><h2 id="experience-title">Work experience</h2></div>
       <ol class="timeline" id="timeline"></ol>
     </section>
 
-    <section class="section" id="interests" aria-labelledby="interests-title">
-      <div class="section-head"><h2 id="interests-title">Interests &amp; background</h2></div>
-      <div class="about-grid">
-        <article class="about-panel">
-          <h3>What I want to work on</h3>
-          <ul class="interest-list">
-            <li><strong>AI agents and automation.</strong> Connecting models, data, and tools to carry out multi-step workflows.</li>
-            <li><strong>Retrieval and NLP.</strong> Building systems that find the right evidence, cite their sources, and can be evaluated.</li>
-            <li><strong>Applied machine learning.</strong> Scoring risk, detecting anomalies, and getting useful predictions into applications.</li>
-            <li><strong>Forward deployed engineering (FDE).</strong> Working directly with clients to understand their workflows and build software that fits them.</li>
-            <li><strong>Software development and full-stack engineering.</strong> Taking an idea from the data model through to a deployed product people can use.</li>
-          </ul>
-        </article>
-        <article class="about-panel">
-          <h3>Education</h3>
-          <p><strong>B.Sc. in Computer Science · AI Specialist</strong><br>Effat University · Jeddah · 2026</p>
-          <h3>Selected coursework</h3>
-          <p>Natural Language Processing (NLP), Internet of Things (IoT), Machine Learning (ML), Data Science, and Big Data Analysis</p>
-          <h3>Certificates</h3>
-          <p><a href="https://coursera.org/share/f6510fe05f58729ba43e9f3352a263e1">Introduction to DevOps</a><br>IBM · Coursera · December 2025</p>
-        </article>
+    <section class="section" id="other-projects" aria-labelledby="other-title">
+      <div class="section-head">
+        <h2 id="other-title">Other projects</h2>
+        <div class="filters" id="filters" role="group" aria-label="Filter other projects"></div>
       </div>
+      <div class="projects" id="project-grid"></div>
     </section>
 
     <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="section-head"><h2 id="skills-title">Skills</h2></div>
+      <div class="section-head"><h2 id="skills-title">Skills &amp; languages</h2></div>
       <dl class="tools">
         <div><dt>Applied AI</dt><dd>AI agents, workflow automation, LLM integration, RAG, NLP, embeddings, semantic search, reranking, Cohere</dd></div>
         <div><dt>Machine learning &amp; data</dt><dd>Anomaly detection, supervised and unsupervised learning, feature engineering, model evaluation, scikit-learn, pandas, PyMuPDF</dd></div>
@@ -229,15 +215,37 @@
         <div><dt>Full-stack development</dt><dd>Next.js, React, FastAPI, REST APIs, Prisma, Streamlit, Tailwind CSS</dd></div>
         <div><dt>Databases &amp; deployment</dt><dd>SQLite, Qdrant, Cloudflare Workers, D1, R2, Git</dd></div>
         <div><dt>Professional skills</dt><dd>Problem solving, client-facing experience, sales</dd></div>
+        <div><dt id="languages-title">Spoken languages</dt><dd>Arabic · Native<br>English · Professional working proficiency</dd></div>
       </dl>
     </section>
 
-    <section class="section" aria-labelledby="languages-title">
-      <div class="section-head"><h2 id="languages-title">Spoken languages</h2></div>
-      <dl class="tools">
-        <div><dt>Arabic</dt><dd>Native</dd></div>
-        <div><dt>English</dt><dd>Professional working proficiency</dd></div>
-      </dl>
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="section-head"><h2 id="education-title">Education &amp; certifications</h2></div>
+      <div class="about-grid">
+        <article class="about-panel">
+          <h3>Education</h3>
+          <p><strong>B.Sc. in Computer Science · AI Specialist</strong><br>Effat University · Jeddah · 2026</p>
+          <h3>Selected coursework</h3>
+          <p>Natural Language Processing (NLP), Internet of Things (IoT), Machine Learning (ML), Data Science, and Big Data Analysis</p>
+        </article>
+        <article class="about-panel">
+          <h3>Certificates</h3>
+          <p><a href="https://coursera.org/share/f6510fe05f58729ba43e9f3352a263e1">Introduction to DevOps</a><br>IBM · Coursera · December 2025</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="interests" aria-labelledby="interests-title">
+      <div class="section-head"><h2 id="interests-title">Professional interests</h2></div>
+      <div class="about-panel">
+        <ul class="interest-list">
+          <li><strong>AI agents and automation.</strong> Connecting models, data, and tools to carry out multi-step workflows.</li>
+          <li><strong>Retrieval and NLP.</strong> Building systems that find the right evidence, cite their sources, and can be evaluated.</li>
+          <li><strong>Applied machine learning.</strong> Scoring risk, detecting anomalies, and getting useful predictions into applications.</li>
+          <li><strong>Forward deployed engineering (FDE).</strong> Working directly with clients to understand their workflows and build software that fits them.</li>
+          <li><strong>Software development and full-stack engineering.</strong> Taking an idea from the data model through to a deployed product people can use.</li>
+        </ul>
+      </div>
     </section>
   </main>
 
@@ -269,6 +277,16 @@
         stack: ["RAG", "Cohere", "Qdrant", "SQLite", "pandas"]
       },
       {
+        id: "claims",
+        title: "Claims Risk Detection",
+        category: "AI & ML",
+        context: "Fraud, waste & abuse prototype",
+        featured: true,
+        description: "Trained Random Forest and Isolation Forest models for claim risk scoring, served through FastAPI with a Next.js dashboard.",
+        detail: "The evaluation reached 0.85 PR-AUC on synthetic test data.",
+        stack: ["scikit-learn", "FastAPI", "Next.js"]
+      },
+      {
         id: "asb-platform",
         title: "ASB Real Estate Platform",
         category: "Web development",
@@ -280,38 +298,13 @@
         live: "https://asb-aqar.com/"
       },
       {
-        id: "claims",
-        title: "Claims Risk Detection",
-        category: "AI & ML",
-        context: "Fraud, waste & abuse prototype",
+        id: "salon-receptionist",
+        title: "Beauty Salon AI Receptionist",
         featured: true,
-        description: "Trained Random Forest and Isolation Forest models for claim risk scoring, served through FastAPI with a Next.js dashboard.",
-        detail: "The evaluation reached 0.85 PR-AUC on synthetic test data.",
-        stack: ["scikit-learn", "FastAPI", "Next.js"]
-      },
-      {
-        id: "ml-anomaly-detection",
-        title: "ML Anomaly Detection",
         category: "AI & ML",
-        context: "Academic project",
-        description: "Built a machine learning model to detect anomalies in network traffic.",
-        stack: ["Machine learning", "Feature engineering", "Model tuning"]
-      },
-      {
-        id: "market-pipeline",
-        title: "Real Estate Listing Pipeline",
-        category: "Automation",
-        context: "ASB Real Estate Group",
-        description: "Build and maintain weekly data pipelines that collect real estate listings and make them searchable.",
-        stack: ["Data pipelines", "Data collection", "Search"]
-      },
-      {
-        id: "arabic-workflows",
-        title: "Arabic Property Marketing Workflows",
-        category: "Automation",
-        context: "ASB Real Estate Group",
-        description: "Develop LLM workflows for Arabic property descriptions and campaign content.",
-        stack: ["LLM integration", "Arabic NLP", "Prompt engineering"]
+        context: "Synchro · Independent project",
+        description: "Built an Arabic AI receptionist with a WhatsApp-style chat for beauty salon workflows.",
+        stack: ["AI agents", "Arabic conversation", "Workflow design"]
       },
       {
         id: "neurogrid",
@@ -330,6 +323,30 @@
         stack: ["Streamlit", "PyMuPDF", "SQLite FTS5"]
       },
       {
+        id: "market-pipeline",
+        title: "Real Estate Listing Pipeline",
+        category: "Automation",
+        context: "ASB Real Estate Group",
+        description: "Build and maintain weekly data pipelines that collect real estate listings and make them searchable.",
+        stack: ["Data pipelines", "Data collection", "Search"]
+      },
+      {
+        id: "ml-anomaly-detection",
+        title: "ML Anomaly Detection",
+        category: "AI & ML",
+        context: "Academic project",
+        description: "Built a machine learning model to detect anomalies in network traffic.",
+        stack: ["Machine learning", "Feature engineering", "Model tuning"]
+      },
+      {
+        id: "arabic-workflows",
+        title: "Arabic Property Marketing Workflows",
+        category: "Automation",
+        context: "ASB Real Estate Group",
+        description: "Develop LLM workflows for Arabic property descriptions and campaign content.",
+        stack: ["LLM integration", "Arabic NLP", "Prompt engineering"]
+      },
+      {
         id: "marble",
         title: "Marble Product Visualizer",
         category: "Web development",
@@ -338,26 +355,18 @@
         stack: ["Next.js", "React"]
       },
       {
-        id: "fmc-website",
-        title: "FMC Website",
-        category: "Web development",
-        context: "FMC Marble Trading Company",
-        description: "Built a website for FMC Marble Trading Company."
-      },
-      {
-        id: "fmc-collection",
-        title: "Web Data Collection",
-        category: "Automation",
-        context: "FMC Marble Trading Company",
-        description: "Automated web data collection during my software development internship.",
-        stack: ["Web data collection", "Automation"]
-      },
-      {
         id: "usbo-backend",
         title: "USBO Platform Backend",
         category: "Web development",
         context: "USBO",
         description: "Built the backend for a USBO platform."
+      },
+      {
+        id: "fmc-website",
+        title: "FMC Website",
+        category: "Web development",
+        context: "FMC Marble Trading Company",
+        description: "Built a website for FMC Marble Trading Company."
       },
       {
         id: "reporting",
@@ -368,12 +377,12 @@
         stack: ["Reporting", "Data organization", "Workflow automation"]
       },
       {
-        id: "salon-receptionist",
-        title: "Beauty Salon AI Receptionist",
-        category: "AI & ML",
-        context: "Synchro · Independent project",
-        description: "Built an Arabic AI receptionist with a WhatsApp-style chat for beauty salon workflows.",
-        stack: ["AI agents", "Arabic conversation", "Workflow design"]
+        id: "fmc-collection",
+        title: "Web Data Collection",
+        category: "Automation",
+        context: "FMC Marble Trading Company",
+        description: "Automated web data collection during my software development internship.",
+        stack: ["Web data collection", "Automation"]
       }
     ];
 
@@ -421,6 +430,8 @@
       }
     ];
 
+    const featured = projects.filter(project => project.featured);
+    const otherProjects = projects.filter(project => !project.featured);
     const grid = document.querySelector("#project-grid");
     const filters = document.querySelector("#filters");
     const projectsById = new Map(projects.map(project => [project.id, project]));
@@ -475,7 +486,7 @@
       for (const filter of filters.children) {
         filter.setAttribute("aria-pressed", String(filter.textContent === category));
       }
-      const visible = category === "All" ? projects : projects.filter(project => project.category === category);
+      const visible = category === "All" ? otherProjects : otherProjects.filter(project => project.category === category);
       grid.replaceChildren(...visible.map(renderCard));
     }
 
@@ -492,7 +503,7 @@
             const project = projectsById.get(id);
             const projectLink = link(project.title, "#project-" + id);
             projectLink.addEventListener("click", () => {
-              if (activeFilter !== "All" && activeFilter !== project.category) renderProjects("All");
+              if (!project.featured && activeFilter !== "All" && activeFilter !== project.category) renderProjects("All");
             });
             related.append(projectLink);
           }
@@ -503,7 +514,7 @@
       }
     }
 
-    for (const category of ["All", ...new Set(projects.map(project => project.category))]) {
+    for (const category of ["All", ...new Set(otherProjects.map(project => project.category))]) {
       const filter = button(category, "filter");
       filter.addEventListener("click", () => renderProjects(category));
       filters.append(filter);
@@ -517,6 +528,7 @@
       if (prePrintFilter && prePrintFilter !== activeFilter) renderProjects(prePrintFilter);
     });
     document.querySelector("#print-button").addEventListener("click", () => window.print());
+    document.querySelector("#featured-grid").replaceChildren(...featured.map(renderCard));
     renderProjects();
     renderTimeline();
   </script>
